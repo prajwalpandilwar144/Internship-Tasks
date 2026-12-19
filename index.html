@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prajwal Pandilwar | Web Developer</title>
+  <meta name="claude:search" content="Personal portfolio of a web developer. A one-page site with an introduction, skills, projects and contact sections, in warm cream, burnt orange and dark brown with a hand-drawn portrait.">
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+   
+    :root {
+      --cream: #F5E9C9;
+      --ink: #181310;
+      --orange: #E4572E;
+      --brown: #2B1A12;
+
+      --small: 0.875rem;
+      --body: 1rem;
+      --large: 1.25rem;
+      --h2: clamp(2rem, 5vw, 2.75rem);
+      --h1: clamp(3rem, 9vw, 6rem);
+
+      --radius-small: 8px;
+      --radius-large: 16px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+   
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font: 400 var(--body)/1.6 "Poppins", sans-serif;
+    }
+    h1, h2 {
+      font-family: "Luckiest Guy", cursive;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+    h1 { font-size: var(--h1); }
+    h2 { font-size: var(--h2); margin-bottom: 1.5rem; }
+    h3 { font-size: var(--large); font-weight: 600; line-height: 1.4; }
+    p { max-width: 55ch; }
+
+    section, footer { padding: 5rem 1.5rem; }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+
+    
+    .dark {
+      background: var(--brown);
+      color: var(--cream);
+      clip-path: polygon(
+        0 20px, 14% 6px, 31% 18px, 52% 2px, 70% 16px, 88% 4px, 100% 14px,
+        100% calc(100% - 12px), 83% calc(100% - 2px), 62% calc(100% - 18px),
+        40% calc(100% - 4px), 19% calc(100% - 16px), 0 calc(100% - 6px));
+    }
+
+    
+    .hero {
+      background: var(--cream); 
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+
+    }
+    .hero .wrap {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      align-items: center;
+      gap: 2rem;
+    }
+    .role { font-size: var(--large); font-weight: 600; margin: 1rem 0 2rem; }
+    .photo {
+      display: block;
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      justify-self: end;
+      mix-blend-mode: multiply; 
+    }
+    .photo:hover { rotate: -5deg; }
+
+    
+    .button {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.875rem 1.75rem;
+      border-radius: var(--radius-small);
+      transition: translate 0.25s var(--ease);
+    }
+    .button:hover { translate: 0 -3px; }
+    a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+   
+    .about-text { font-size: var(--large); }
+    .education { margin-top: 2.5rem; border-left: 4px solid var(--orange); padding-left: 1rem; }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 0.75rem; list-style: none; }
+    .skills li {
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-small);
+      padding: 0.75rem 1.25rem;
+      font-weight: 600;
+    }
+
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+    .card {
+      border: 2px solid var(--orange);
+      border-radius: var(--radius-large);
+      padding: 2rem;
+      min-height: 180px;
+    }
+    .card.empty { border-style: dashed; }
+    .card .button { margin-top: 1.25rem; }
+
+    .links { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+    footer.dark { padding-block: 3rem 2rem; font-size: var(--small); clip-path: polygon(0 20px, 14% 6px, 31% 18px, 52% 2px, 70% 16px, 88% 4px, 100% 14px, 100% 100%, 0 100%); }
+
+    
+    .js .reveal { opacity: 0; translate: 0 24px; }
+    .js .reveal.show {
+      opacity: 1;
+      translate: 0 0;
+      transition:
+        opacity 0.7s var(--ease) var(--delay, 0s),
+        translate 0.7s var(--ease) var(--delay, 0s),
+        rotate 0.35s var(--ease); 
+    }
+
+    
+    @media (max-width: 760px) {
+      .hero .wrap { grid-template-columns: 1fr; }
+      .photo { justify-self: center; max-width: 320px; }
+      section { padding-block: 4rem; }
+    }
+
+   
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; translate: 0 0; }
+      .js .reveal.show, .button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        
+        <h1 class="reveal">Prajwal<br>Pandilwar</h1>
+        <p class="role reveal" style="--delay: 0.12s">Web Developer</p>
+        <p class="reveal" style="--delay: 0.24s">
+          <a class="button" href="#projects">See my work</a>
+        </p>
+      </div>
+      <img class="photo reveal" style="--delay: 0.3s" src="photo.jpg" width="736" height="736"
+           alt="Hand-drawn profile picture of Prajwal Pandilwar">
+    </div>
+  </section>
+
+  
+  <section class="dark" id="about">
+    <div class="wrap">
+      <h2 class="reveal">About me</h2>
+      <p class="about-text reveal" style="--delay: 0.1s">
+        I'm a web developer and third-year Computer Science Engineering student.
+        I focus on frontend development and also work with Java, C, GitHub and Google Cloud.
+      </p>
+      <div class="education reveal" style="--delay: 0.2s">
+        <h3>Education</h3>
+        <p>Computer Science Engineering (3rd&nbsp;year)<br>Modern College of Engineering, Pune</p>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="skills">
+    <div class="wrap">
+      <h2 class="reveal">Skills</h2>
+      <ul class="skills">
+        <li class="reveal">Frontend development</li>
+        <li class="reveal" style="--delay: 0.08s">Java</li>
+        <li class="reveal" style="--delay: 0.16s">C</li>
+        <li class="reveal" style="--delay: 0.24s">GitHub</li>
+        <li class="reveal" style="--delay: 0.32s">Google Cloud</li>
+      </ul>
+    </div>
+  </section>
+
+  
+  <section class="dark" id="projects">
+    <div class="wrap">
+      <h2 class="reveal">Projects</h2>
+      <div class="projects">
+        <article class="card reveal">
+  <h3>Portfolio Webpage</h3>
+  <p>
+    A personal portfolio website showcasing my skills, projects, 
+    experience, and achievements, with a clean and responsive 
+    design to present my work professionally.
+  </p>
+  <a class="button" href="https://your-project-link">View Project</a>
+</article>
+
+<article class="card reveal" style="--delay: 0.12s">
+  <h3>E-Kisan</h3>
+  <p>
+    An agricultural procurement management platform designed 
+    to streamline operations at procurement centres, helping 
+    farmers manage crop registration, token allocation, 
+    procurement status, and real-time updates.
+  </p>
+  <a class="button" href="https://your-project-link">View Project</a>
+</article>
+       
+         
+          
+        
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="contact">
+    <div class="wrap">
+      <h2 class="reveal">Contact</h2>
+      
+      <div class="links reveal" style="--delay: 0.2s">
+        
+          
+          <a class="button" href="mailto:you@example.com">Email</a>
+          
+          <a class="button" href="https://www.linkedin.com/in/your-id">LinkedIn</a>
+          
+          <a class="button" href="https://github.com/your-id">GitHub</a>
+        
+      </div>
+    </div>
+  </section>
+
+  <footer class="dark">
+    <div class="wrap">&copy; 2026 Prajwal Pandilwar</div>
+  </footer>
+
+  <script>
+    
+    document.body.classList.add("js");
+
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target); 
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
+  </script>
+</body>
+</html>
